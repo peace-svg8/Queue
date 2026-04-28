@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "full_name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "business_owner"] }
+      },
+      "required": ["full_name", "email", "role"]
+    },
+    "business": {
+      "title": "Business",
+      "description": "Business information",
+      "type": "object",
+      "properties": {
+        "owner_id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Barber", "Salon", "Clinic", "Restaurant", "Other"] },
+        "address": { "type": "string" },
+        "logo_url": { "type": "string" },
+        "open_status": { "type": "boolean" },
+        "current_queue_number": { "type": "integer" },
+        "currently_calling": { "type": "integer" }
+      },
+      "required": ["owner_id", "name", "category", "address", "open_status"]
+    },
+    "service": {
+      "title": "Service",
+      "description": "Services offered by a business",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "duration": { "type": "integer" },
+        "price": { "type": "number" }
+      },
+      "required": ["name", "duration", "price"]
+    },
+    "booking": {
+      "title": "Booking",
+      "description": "Queue entry or appointment booking",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "business_id": { "type": "string" },
+        "service_id": { "type": "string" },
+        "queue_number": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "active", "completed", "cancelled", "no-show"] },
+        "appointment_time": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "business_id", "service_id", "queue_number", "status", "createdAt"]
+    },
+    "notification": {
+      "title": "Notification",
+      "description": "User notifications",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "user",
+      "description": "User collection"
+    },
+    "businesses/{businessId}": {
+      "schema": "business",
+      "description": "Business collection"
+    },
+    "businesses/{businessId}/services/{serviceId}": {
+      "schema": "service",
+      "description": "Services list for a business"
+    },
+    "bookings/{bookingId}": {
+      "schema": "booking",
+      "description": "All bookings"
+    },
+    "notifications/{notificationId}": {
+      "schema": "notification",
+      "description": "User notifications"
+    }
+  }
+}
