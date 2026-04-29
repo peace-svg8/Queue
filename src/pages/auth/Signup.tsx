@@ -4,7 +4,7 @@ import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../../lib/firebase';
 import { motion } from 'motion/react';
-import { Mail, Lock, User, Briefcase, ArrowRight, Loader2 } from 'lucide-react';
+import { Mail, Lock, User, Briefcase, ArrowRight, Loader2, Eye, EyeOff } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function Signup() {
@@ -12,6 +12,7 @@ export default function Signup() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [role, setRole] = useState<'customer' | 'business_owner'>((searchParams.get('role') as any) || 'customer');
   const [loading, setLoading] = useState(false);
@@ -126,12 +127,20 @@ export default function Signup() {
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
                 <input
                   required
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   placeholder="Password"
-                  className="w-full rounded-2xl border-none bg-slate-100 py-4 pl-12 pr-4 text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 transition-all outline-none"
+                  className="w-full rounded-2xl border-none bg-slate-100 py-4 pl-12 pr-12 text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 transition-all outline-none"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
               </div>
             </div>
 
